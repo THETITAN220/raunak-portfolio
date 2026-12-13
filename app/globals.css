@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;       /* #ffffff */
+  --surface: 245 246 247;  /* crisp light neutral */
+  --card: 255 255 255;     /* #ffffff */
+  --ink: 53 53 53;         /* #353535 */
+  --muted: 85 91 97;       /* high-contrast secondary slate */
+  --primary: 40 75 99;     /* #284b63 */
+  --accent: 60 110 113;    /* #3c6e71 */
+  --border: 217 217 217;   /* #d9d9d9 */
+}
+
+.dark {
+  --bg: 28 30 33;          /* deep charcoal base */
+  --surface: 40 43 46;     /* elevated section bg */
+  --card: 53 53 53;        /* #353535 */
+  --ink: 255 255 255;      /* #ffffff */
+  --muted: 217 217 217;    /* #d9d9d9 */
+  --primary: 122 178 212;  /* accessible tint of #284b63 */
+  --accent: 118 186 190;   /* accessible tint of #3c6e71 */
+  --border: 78 84 89;      /* crisp dark divider */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased selection:bg-accent/20 selection:text-ink;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card {
+  @apply rounded-2xl border border-border bg-card shadow-sm;
+}
+
+.surface-box {
+  @apply rounded-2xl border border-border bg-surface;
+}
+
+.chip {
+  @apply inline-flex items-center rounded-md border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-xs font-medium text-accent;
+}
+
+.chip-neutral {
+  @apply inline-flex items-center rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#284b63] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#3c6e71] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+}
+
+.btn-o {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+}
+
+.lift {
+  @apply transition duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md;
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    animation: none !important;
+  }
+}
